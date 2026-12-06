@@ -1,0 +1,44 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+secretkeys.py
+.aws/
+*.pem
+*.key
+
+# Downloaded data and trained models
+/data/
+/artifacts/
+/models/
+*.joblib
+*.pkl
+*.pickle
+
+# Temporary files and editor settings
+/tmp/
+*.tmp
+*.log
+*.swp
+*~
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
