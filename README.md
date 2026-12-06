@@ -14,7 +14,8 @@ CSV хранится по адресу `s3://mlops26-course-bucket/prepared/trai
 ```text
 .
 ├── .gitignore
-├── 01_read_data.ipynb     
+├── 01_read_data.ipynb
+├── 01_training.ipynb     
 ├── README.md
 ├── pyproject.toml         
 └── src/
