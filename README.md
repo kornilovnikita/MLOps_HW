@@ -30,6 +30,9 @@
 | `compose.yaml` | Сервисы train и api, общий том models |
 | `examples/listing.json` | Пример запроса |
 | `tests/` | Тесты данных, Pipeline и API |
+| `.github/workflows/tests.yml` | Запуск pytest в GitHub Actions |
+| `app.py` | Сравнение прогнозов в Streamlit |
+| `examples/base.csv`, `examples/new.csv` | Две выборки прогнозов |
 | `src/mlops/__init__.py` | Пакет `mlops` |
 | `pyproject.toml` | Зависимости проекта, API и ноутбуков |
 | `.gitignore` | Исключения для Git |
@@ -126,3 +129,16 @@ python -m jupyterlab 03_mlflow.ipynb
 python -m pip install -e ".[api,test]"
 pytest
 ```
+
+## CI
+
+GitHub Actions запускает `pytest` при `push` и `pull_request`.
+
+## Streamlit
+
+```bash
+python -m pip install -e ".[dashboard]"
+streamlit run app.py
+```
+
+Приложение сравнивает прогнозы цен на жилье.
