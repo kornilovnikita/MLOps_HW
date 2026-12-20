@@ -5,11 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mlops-course"
 version = "0.1.0"
-description = "Read the course dataset from Yandex Object Storage"
+description = "Загрузка данных Airbnb из S3 и обучение регрессионной модели"
 requires-python = ">=3.11"
 dependencies = [
     "boto3>=1.34,<2",
+    "numpy>=1.26,<3",
     "pandas>=2.2.3,<4",
+    "scikit-learn>=1.4,<2",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "ipykernel>=6,<8",
+    "jupyterlab>=4,<5",
 ]
 
 [tool.setuptools.packages.find]
