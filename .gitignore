@@ -42,3 +42,8 @@ secretkeys.py
 .vscode/
 .DS_Store
 Thumbs.db
+
+# MLflow
+/mlruns/
+/mlartifacts/
+/mlflow.db*
