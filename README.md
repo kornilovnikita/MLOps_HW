@@ -29,6 +29,7 @@
 | `docker/api/Dockerfile.dockerignore` | Файлы для сборки API |
 | `compose.yaml` | Сервисы train и api, общий том models |
 | `examples/listing.json` | Пример запроса |
+| `tests/` | Тесты данных, Pipeline и API |
 | `src/mlops/__init__.py` | Пакет `mlops` |
 | `pyproject.toml` | Зависимости проекта, API и ноутбуков |
 | `.gitignore` | Исключения для Git |
@@ -108,9 +109,9 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType '
 curl -sS http://127.0.0.1:8000/predict -H "Content-Type: application/json" --data-binary "@examples/listing.json"
 ```
 
-### MLflow
+## MLflow
 
-Задайте ключи S3
+Откройте корень проекта, активируйте `.venv` и задайте ключи S3.
 
 ```bash
 python -m pip install -e ".[notebook,tracking]"
@@ -118,3 +119,10 @@ python -m jupyterlab 03_mlflow.ipynb
 ```
 
 Ноутбук сравнит два значения `min_samples_leaf` на одной тестовой выборке.
+
+## Тесты
+
+```bash
+python -m pip install -e ".[api,test]"
+pytest
+```
