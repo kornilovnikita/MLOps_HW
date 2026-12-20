@@ -95,6 +95,7 @@ docker compose up --build --exit-code-from train train
 ```bash
 docker compose up --build
 ```
+После запуска API выполните запрос во втором терминале из корня проекта.
 
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType 'application/json' -InFile ./examples/listing.json
