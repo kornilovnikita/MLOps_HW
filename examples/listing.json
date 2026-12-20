@@ -1,0 +1,12 @@
+{
+  "latitude": 51.54,
+  "longitude": -0.14,
+  "accommodates": 3,
+  "bathrooms": 1,
+  "bedrooms": 1,
+  "beds": 2,
+  "minimum_nights": 2,
+  "neighbourhood_cleansed": "Camden",
+  "property_type": "Entire rental unit",
+  "room_type": "Entire home/apt"
+}

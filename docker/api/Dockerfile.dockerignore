@@ -1,0 +1,7 @@
+**
+!pyproject.toml
+!src/
+!src/mlops/
+!src/mlops/__init__.py
+!src/mlops/pipeline.py
+!src/mlops/api.py

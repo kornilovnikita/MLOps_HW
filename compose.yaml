@@ -19,5 +19,19 @@ services:
       - models:/models
     restart: "no"
 
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - models:/models:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
 volumes:
   models:

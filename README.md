@@ -22,12 +22,20 @@
 | `src/mlops/data.py` | Чтение CSV из S3 и команда для проверки схемы |
 | `src/mlops/pipeline.py` | Подготовка признаков и модель |
 | `src/mlops/train.py` | Обучение и сохранение модели |
+| `src/mlops/api.py` | Прием запроса и прогноз цены |
 | `docker/train/Dockerfile` | Образ для обучения |
-| `compose.yaml` | Сервис train и том models |
+| `docker/api/Dockerfile` | Образ FastAPI |
+| `docker/api/Dockerfile.dockerignore` | Файлы для сборки API |
+| `compose.yaml` | Сервисы train и api, общий том models |
+| `examples/listing.json` | Пример запроса |
 | `src/mlops/__init__.py` | Пакет `mlops` |
-| `pyproject.toml` | Зависимости проекта и окружения для ноутбуков |
+| `pyproject.toml` | Зависимости проекта, API и ноутбуков |
 | `.gitignore` | Исключения для Git |
-| `.dockerignore` | Файлы для сборки образа |
+| `.dockerignore` | Файлы для сборки образа обучения |
+
+## Установка для ноутбуков
+
+Для запуска через Docker перейдите к [настройке S3](#s3).
 
 ### Windows, PowerShell 7
 
@@ -44,6 +52,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[notebook]"
 ```
+
+## S3
+
+Введите ключи в терминале, где будете запускать обучение.
 
 ### PowerShell 7
 
@@ -82,8 +94,22 @@ python -m jupyterlab 01_training.ipynb
 
 ## Docker Batch
 
-Запустите Docker и выполните команду из корня проекта.
-
 ```bash
 docker compose up --build --exit-code-from train train
+```
+
+## Docker Compose
+
+```bash
+docker compose up --build
+```
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType 'application/json' -InFile ./examples/listing.json
+```
+
+### Bash
+
+```bash
+curl -sS http://127.0.0.1:8000/predict -H "Content-Type: application/json" --data-binary "@examples/listing.json"
 ```
