@@ -18,12 +18,16 @@
 | --- | --- |
 | `01_read_data.ipynb` | Дополнительная проверка чтения и схемы CSV |
 | `01_training.ipynb` | Загрузка из S3, обучение и оценка регрессии |
+| `02_pipeline.ipynb` | Сохранение Pipeline и проверка прогнозов после загрузки |
 | `src/mlops/data.py` | Чтение CSV из S3 и команда для проверки схемы |
 | `src/mlops/pipeline.py` | Подготовка признаков и модель |
+| `src/mlops/train.py` | Обучение и сохранение модели |
+| `docker/train/Dockerfile` | Образ для обучения |
+| `compose.yaml` | Сервис train и том models |
 | `src/mlops/__init__.py` | Пакет `mlops` |
 | `pyproject.toml` | Зависимости проекта и окружения для ноутбуков |
-| `.gitignore` | Исключения для локальных настроек, данных и артефактов |
-
+| `.gitignore` | Исключения для Git |
+| `.dockerignore` | Файлы для сборки образа |
 
 ### Windows, PowerShell 7
 
@@ -58,8 +62,9 @@ echo
 export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 ```
 
-По умолчанию используются `https://storage.yandexcloud.net` и `ru-central1`.
+По умолчанию используются `https://storage.yandexcloud.net` и `ru-central1`. Параметры можно изменить через `S3_ENDPOINT_URL`, `AWS_DEFAULT_REGION`, `S3_BUCKET` и `S3_KEY`.
 
+## Локальный запуск
 
 ### PowerShell 7
 
@@ -73,4 +78,12 @@ export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 ```bash
 python -m mlops.data
 python -m jupyterlab 01_training.ipynb
+```
+
+## Docker Batch
+
+Запустите Docker и выполните команду из корня проекта.
+
+```bash
+docker compose up --build --exit-code-from train train
 ```
