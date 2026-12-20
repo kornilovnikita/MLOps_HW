@@ -19,6 +19,7 @@
 | `01_read_data.ipynb` | Дополнительная проверка чтения и схемы CSV |
 | `01_training.ipynb` | Загрузка из S3, обучение и оценка регрессии |
 | `02_pipeline.ipynb` | Сохранение Pipeline и проверка прогнозов после загрузки |
+| `03_mlflow.ipynb` | Сравнение двух запусков случайного леса |
 | `src/mlops/data.py` | Чтение CSV из S3 и команда для проверки схемы |
 | `src/mlops/pipeline.py` | Подготовка признаков и модель |
 | `src/mlops/train.py` | Обучение и сохранение модели |
@@ -106,3 +107,14 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType '
 ```bash
 curl -sS http://127.0.0.1:8000/predict -H "Content-Type: application/json" --data-binary "@examples/listing.json"
 ```
+
+### MLflow
+
+Задайте ключи S3
+
+```bash
+python -m pip install -e ".[notebook,tracking]"
+python -m jupyterlab 03_mlflow.ipynb
+```
+
+Ноутбук сравнит два значения `min_samples_leaf` на одной тестовой выборке.
