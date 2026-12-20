@@ -33,10 +33,6 @@
 | `.gitignore` | Исключения для Git |
 | `.dockerignore` | Файлы для сборки образа обучения |
 
-## Установка для ноутбуков
-
-Для запуска через Docker перейдите к [настройке S3](#s3).
-
 ### Windows, PowerShell 7
 
 ```powershell
@@ -52,10 +48,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[notebook]"
 ```
-
-## S3
-
-Введите ключи в терминале, где будете запускать обучение.
 
 ### PowerShell 7
 
